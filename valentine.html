@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        overflow:hidden;
+        text-align:center;
+    }
+
+    h1{
+        font-size:2em;
+        margin-bottom:20px;
+        color:white;
+        padding: 0 15px;
+    }
+
+    .btn{
+        padding:12px 25px;
+        font-size:16px;
+        border:none;
+        border-radius:20px;
+        cursor:pointer;
+        margin:10px;
+        position:absolute;
+    }
+
+    #yes{
+        background:#ff4d6d;
+        color:white;
+        position:static;
+    }
+
+    #no{
+        background:white;
+        color:#ff4d6d;
+    }
+
+    #message{
+        display:none;
+        font-size:1.7em;
+        margin-top:20px;
+        color:white;
+        padding: 0 15px;
+    }
+
+    /* floating hearts */
+    .heart{
+        position:absolute;
+        bottom:-20px;
+        font-size:20px;
+        animation: floatUp 6s linear infinite;
+        opacity:0.8;
+    }
+
+    @keyframes floatUp{
+        from{
+            transform: translateY(0);
+            opacity:0.8;
+        }
+        to{
+            transform: translateY(-110vh);
+            opacity:0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my valentine, Baby boi? ❤️</h1>
+
+<button id="yes" class="btn">Yes 💖</button>
+<button id="no" class="btn">No 🙈</button>
+
+<div id="message">
+    Yayyyy! I love you so much, Dipu babuuuuu! 💕
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+const teaseLines = [
+"Think again 👀",
+"Wrong answer mister 😌",
+"Nope nope nope 😂",
+"Try pressing YES 💖"
+];
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    noBtn.innerText = teaseLines[Math.floor(Math.random() * teaseLines.length)];
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+    document.querySelector("h1").style.display = "none";
+    document.getElementById("yes").style.display = "none";
+    document.getElementById("no").style.display = "none";
+    document.getElementById("message").style.display = "block";
+});
+
+/* create hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = Math.random() > 0.5 ? "❤️" : "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
